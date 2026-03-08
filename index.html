@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Twitter Sentiment Analysis</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+        <div class="circle circle-3"></div>
+    </div>
+
+    <div class="container">
+        <header class="glass-header">
+            <div class="logo">
+                <i class="fab fa-twitter"></i>
+                <h1>Sentiment<span>Pulse</span></h1>
+            </div>
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="topic-input" placeholder="Enter topic or #hashtag to analyze..." autocomplete="off">
+                    <button id="analyze-btn">Analyze Live</button>
+                </div>
+            </div>
+            <div class="status-indicator">
+                <div class="pulse-dot"></div>
+                <span>Live Data Feed Active</span>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <div class="overview-cards">
+                <div class="stat-card glass-panel fade-in" style="animation-delay: 0.1s">
+                    <div class="stat-icon positive">
+                        <i class="fas fa-smile"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Positive</h3>
+                        <p id="positive-count" class="stat-value">0%</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card glass-panel fade-in" style="animation-delay: 0.2s">
+                    <div class="stat-icon neutral">
+                        <i class="fas fa-meh"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Neutral</h3>
+                        <p id="neutral-count" class="stat-value">0%</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card glass-panel fade-in" style="animation-delay: 0.3s">
+                    <div class="stat-icon negative">
+                        <i class="fas fa-frown"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Negative</h3>
+                        <p id="negative-count" class="stat-value">0%</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card glass-panel fade-in" style="animation-delay: 0.4s">
+                    <div class="stat-icon total">
+                        <i class="fas fa-chart-column"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Tweets Analyzed</h3>
+                        <p id="total-tweets" class="stat-value">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-container">
+                <div class="chart-wrapper glass-panel fade-in" style="animation-delay: 0.5s">
+                    <div class="chart-header">
+                        <h2>Sentiment Distribution</h2>
+                        <div class="chart-actions">
+                            <button id="toggle-chart-btn" class="icon-btn" title="Toggle Chart Type">
+                                <i class="fas fa-chart-bar"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="sentimentChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="live-feed glass-panel fade-in" style="animation-delay: 0.6s">
+                    <div class="feed-header">
+                        <h2><i class="fas fa-stream"></i> Live Tweet Stream</h2>
+                    </div>
+                    <div class="tweets-container" id="tweets-container">
+                        <!-- Tweets will be dynamically injected here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
